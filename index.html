@@ -86,7 +86,7 @@ svg .a{fill:var(--a)}svg .b{fill:var(--b)}svg .r{fill:none;stroke:var(--a);strok
 .dica{position:absolute;z-index:4;left:50%;bottom:50px;transform:translateX(-50%);white-space:nowrap;min-height:48px;padding:10px 22px;border:0;border-radius:99px;background:#fff;color:var(--tinta);font:700 1.02rem Figtree,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(64,34,12,.35)}
 
 .foto-topo{margin-inline:-20px}.foto-topo img{display:block;width:100%;height:auto}
-.conta{background:var(--tinta);color:#fff;text-align:center;font-size:1rem}.conta p{padding:10px 0;line-height:1.35}.conta b{color:var(--sol);font-size:1.12rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.conta{background:var(--tinta);color:#fff;text-align:center;font-size:1rem}.conta p{padding:11px 0;line-height:1.35}.conta strong{color:var(--sol);font-weight:800}.conta-sub{display:inline;margin-left:5px}
 .tirar{background:var(--nevoa);padding-bottom:0;overflow:hidden}.grade2{display:grid;gap:30px}
 .dentro-foto{display:grid;gap:24px}.dentro-foto img{display:block;width:100%;height:auto;border-radius:6px}
 /* por dentro */
@@ -175,7 +175,7 @@ footer p+p{margin-top:6px}
 </head>
 <body>
 
-<div class="conta" id="conta" hidden><p class="wrap"><span>Faltam</span> <b id="relogio" role="timer"></b> <span id="paraque">para a virada</span></p></div>
+<div class="conta" id="conta"><p class="wrap"><strong>Prepare sua cesta para o próximo encontro</strong><span class="conta-sub">Imprima, dobre e deixe as cartinhas prontas para compartilhar uma palavra de fé.</span></p></div>
 <header class="topo" id="topo">
  <div class="wrap">
   <p class="marca">Cesta da Promessa</p>
@@ -339,17 +339,9 @@ footer p+p{margin-top:6px}
  var h=q.get("h"); if(!h && Date.now()>=new Date("2027-01-02T00:00:00-03:00").getTime()) h="ano";
  if(h && Object.prototype.hasOwnProperty.call(T,h)){ $("titulo").textContent=T[h][0]; $("sub").textContent=T[h][1]; }
 
- /* Cronômetro com data real: conta até a virada (ou até o Natal, com ?h=natal) e some sozinho depois */
- var natal=Date.parse("2026-12-25T00:00:00-03:00"), virada=Date.parse("2027-01-01T00:00:00-03:00"), tic;
- function conta(){
-  var agora=Date.now(), n=(h==="natal"&&agora<natal), f=(n?natal:virada)-agora, fora=(f<=0||h==="ano"||h==="celula"||h==="cha");
-  $("conta").hidden=$("prazo").hidden=fora; if(fora){ clearInterval(tic); return; }
-  var s=Math.floor(f/1000), d=Math.floor(s/86400), z=function(x){return (x<10?"0":"")+x};
-  $("relogio").textContent=(d?d+(d>1?" dias ":" dia "):"")+z(Math.floor(s%86400/3600))+"h "+z(Math.floor(s%3600/60))+"min "+z(s%60)+"s";
-  $("paraque").textContent=n?"para o Natal":"para a virada";
-  var t="Reserve um tempo para imprimir, cortar e dobrar antes "+(n?"do Natal.":"da virada."); if($("prazo").textContent!==t) $("prazo").textContent=t;
- }
- tic=setInterval(conta,1000); conta();
+ /* Faixa contextual sem prazo artificial. */
+ $("conta").hidden=false;
+ $("prazo").hidden=true;
 
  /* Cesta */
  var C=[{"capa": "<span class=\"des\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle class=\"b\" cx=\"66\" cy=\"28\" r=\"13\"/><path class=\"a\" d=\"M47 14v46H18zM52 26v34h26z\"/><path class=\"a\" d=\"M12 65h76l-12 17H24z\"/><path class=\"b\" d=\"M6 88q11-8 22 0t22 0 22 0 22 0v7H6z\"/></svg></span><span class=\"frase\">Entregue e confie</span>", "msg": "Você não precisa resolver tudo hoje.", "ver": "Entrega o teu caminho ao Senhor; confia nele, e ele o fará.", "ref": "Salmos 37:5", "p": "#FFD98A", "a": "#24408E", "b": "#F0805A"}, {"capa": "<span class=\"des\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle class=\"b\" cx=\"50\" cy=\"29\" r=\"25\"/><path class=\"a\" d=\"M50 9c10 12 13 17 13 23a13 13 0 0 1-26 0c0-6 3-11 13-23z\"/><path class=\"a\" d=\"M38 50h24v36H38z\"/><path class=\"b\" d=\"M24 86h52v8H24z\"/></svg></span><span class=\"frase\">Não tenha medo</span>", "msg": "Você não vai passar por isso sem companhia.", "ver": "Não temas, porque eu estou contigo.", "ref": "Isaías 41:10", "p": "#F9B9AE", "a": "#8C2F4B", "b": "#FFE3A1"}, {"capa": "<span class=\"des\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path class=\"b\" d=\"M22 66a28 28 0 0 1 56 0z\"/><g class=\"r\"><path d=\"M50 30V12M27 39 14 26M73 39l13-13M15 60H4M85 60h11\"/></g><path class=\"a\" d=\"M4 66h92v8H4zM16 79h68v6H16zM30 90h40v5H30z\"/></svg></span><span class=\"frase\">A manhã vem</span>", "msg": "O que dói hoje não dura para sempre.", "ver": "O choro pode durar uma noite, mas a alegria vem pela manhã.", "ref": "Salmos 30:5", "p": "#BFD8F5", "a": "#24408E", "b": "#FFC45C"}, {"capa": "<span class=\"des\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g class=\"r\"><path d=\"M50 95V22\"/></g><g class=\"a\"><path d=\"M50 26q-9-9 0-21 9 12 0 21zM48 46Q27 45 24 26q21 1 24 20zM52 46q21-1 24-20-21 1-24 20zM48 68Q25 67 20 47q24 1 28 21zM52 68q23-1 28-21-24 1-28 21z\"/></g><g class=\"b\"><path d=\"M48 88Q30 88 25 73q19 0 23 15zM52 88q18 0 23-15-19 0-23 15z\"/></g></svg></span><span class=\"frase\">Descanse um pouco</span>", "msg": "Parar também é um jeito de confiar.", "ver": "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "ref": "Mateus 11:28", "p": "#CBE5C9", "a": "#1D6045", "b": "#F0A35A"}, {"capa": "<span class=\"des\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle class=\"b\" cx=\"70\" cy=\"26\" r=\"14\"/><path class=\"a\" d=\"M4 88 38 30l34 58z\"/><path class=\"b\" d=\"m38 30-12 20 8 6 6-6 7 6 4-3z\"/><path class=\"a\" d=\"m58 64 13-16 25 40H72z\"/></svg></span><span class=\"frase\">Coragem para começar</span>", "msg": "Dê o primeiro passo, mesmo pequeno.", "ver": "Esforça-te, e tem bom ânimo.", "ref": "Josué 1:9", "p": "#DCCFF3", "a": "#4B3592", "b": "#FFC45C"}, {"capa": "<span class=\"des\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path class=\"b\" d=\"M14 78h72v16H14z\"/><g class=\"r\"><path d=\"M50 80V38\"/></g><path class=\"a\" d=\"M50 46Q18 46 16 16q32 0 34 30zM50 58q28 0 32-26-30 0-32 26z\"/></svg></span><span class=\"frase\">Solte esse peso</span>", "msg": "Conte a Deus o que está apertando.", "ver": "Lança a tua carga sobre o Senhor, e ele te susterá.", "ref": "Salmos 55:22", "p": "#FFE7B8", "a": "#1D6045", "b": "#E88468"}, {"capa": "<span class=\"des\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path class=\"b\" d=\"M70 18h10v22H70z\"/><path class=\"a\" d=\"M50 12 92 50H8z\"/><path class=\"a\" d=\"M18 54h64v38H18z\"/><path class=\"b\" d=\"M41 92V72a9 9 0 0 1 18 0v20z\"/></svg></span><span class=\"frase\">Você tem abrigo</span>", "msg": "Tem um lugar seguro para voltar.", "ver": "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", "ref": "Salmos 46:1", "p": "#F7C59A", "a": "#7A3320", "b": "#FFF0CC"}, {"capa": "<span class=\"des\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g class=\"r\"><path d=\"M50 96V30M30 96 44 60M70 96 56 60\"/></g><g class=\"a\"><path d=\"M50 6q9 11 0 24-9-13 0-24zM47 43Q32 40 33 25q14 4 14 18zM53 43q15-3 14-18-14 4-14 18zM47 60q-15-3-14-18 14 4 14 18zM53 60q15-3 14-18-14 4-14 18z\"/></g><g class=\"b\"><path d=\"M42 68h16v7H42z\"/></g></svg></span><span class=\"frase\">Tem quem cuide de você</span>", "msg": "Nem tudo depende só da sua força.", "ver": "O Senhor é o meu pastor, nada me faltará.", "ref": "Salmos 23:1", "p": "#BFE3E0", "a": "#17596B", "b": "#F2B04E"}], i=0, aberto=false, ocupado=false, palco=$("palco"), livro=$("livro"), dica=$("dica");
