@@ -26,6 +26,13 @@ const CONFIG = {
 </script>
 
 <style>
+/* Centraliza os textos e os blocos de conteúdo em toda a página */
+body{text-align:center}
+.conta-copy{text-align:center}
+.intro,.garantia,.faq{margin-left:auto;margin-right:auto}
+.topo .texto h1,.topo .sub,.fim h2,.fim p{margin-left:auto;margin-right:auto}
+.itens li{padding-left:0}
+.itens li::before{position:static;display:inline-block;margin-right:10px;vertical-align:middle}
 .chamada-topo{display:inline-block;margin:4px 0 8px;padding:7px 11px;border-radius:7px;background:#24408E;color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.04em}
 .topo .texto h1{max-width:13ch;line-height:1.04}
 .topo .preco{font-weight:600;line-height:1.5}
